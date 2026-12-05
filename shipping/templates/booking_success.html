@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shipment Booked - SwiftShip</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            text-align: center;
+            padding-top: 70px;
+        }
+
+        .box {
+            background: white;
+            width: 500px;
+            max-width: 90%;
+            margin: auto;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0b3d91;
+        }
+
+        .tracking {
+            background: #f1f5fa;
+            padding: 15px;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 20px 0;
+        }
+
+        .cost {
+            font-size: 20px;
+            margin: 20px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #0b3d91;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Shipment Booked! 🎉</h1>
+
+    <p>Your shipment has been successfully created.</p>
+
+    <p>Your tracking number is:</p>
+
+    <div class="tracking">
+        {{ shipment.tracking_number }}
+    </div>
+
+    <div class="cost">
+        Shipping Cost:
+        <strong>KSh {{ shipment.shipping_cost }}</strong>
+    </div>
+
+    <p>Status: <strong>{{ shipment.get_status_display }}</strong></p>
+
+    <a href="/">
+        Return Home
+    </a>
+
+</div>
+
+</body>
+</html>

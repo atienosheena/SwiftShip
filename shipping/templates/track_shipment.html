@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Shipment - SwiftShip</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+        }
+
+        .container {
+            width: 650px;
+            max-width: 90%;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0b3d91;
+        }
+
+        form {
+            margin-top: 30px;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #0b3d91;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #082f70;
+        }
+
+        .error {
+            color: #c62828;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .result {
+            margin-top: 35px;
+            background: #f4f7fb;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .result h2 {
+            color: #0b3d91;
+        }
+
+        .result p {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #0b3d91;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Track Your Shipment 📦</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="tracking_number"
+            placeholder="Enter tracking number"
+            required
+        >
+
+        <button type="submit">
+            Track Shipment
+        </button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if shipment %}
+
+        <div class="result">
+
+            <h2>Shipment Details</h2>
+
+            <p>
+                <strong>Tracking Number:</strong>
+                {{ shipment.tracking_number }}
+            </p>
+
+            <p>
+                <strong>Sender:</strong>
+                {{ shipment.sender_name }}
+            </p>
+
+            <p>
+                <strong>Receiver:</strong>
+                {{ shipment.receiver_name }}
+            </p>
+
+            <p>
+                <strong>Pickup Address:</strong>
+                {{ shipment.pickup_address }}
+            </p>
+
+            <p>
+                <strong>Delivery Address:</strong>
+                {{ shipment.delivery_address }}
+            </p>
+
+            <p>
+                <strong>Package:</strong>
+                {{ shipment.package_description }}
+            </p>
+
+            <p>
+                <strong>Weight:</strong>
+                {{ shipment.weight }} kg
+            </p>
+
+            <p>
+                <strong>Delivery Type:</strong>
+                {{ shipment.get_delivery_type_display }}
+            </p>
+
+            <p>
+                <strong>Shipping Cost:</strong>
+                KSh {{ shipment.shipping_cost }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+
+                <span class="status">
+                    {{ shipment.get_status_display }}
+                </span>
+            </p>
+
+            <p>
+                <strong>Date Booked:</strong>
+                {{ shipment.date_booked }}
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

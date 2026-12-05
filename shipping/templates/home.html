@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Shipping System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        nav {
+            background: #0b3d91;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .hero {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #0b3d91, #1976d2);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            margin: 5px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #0b3d91;
+        }
+
+        .btn-secondary {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-primary:hover,
+        .btn-secondary:hover {
+            opacity: 0.85;
+        }
+
+        .features {
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            margin-bottom: 35px;
+            font-size: 32px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            width: 280px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #0b3d91;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">SwiftShip</div>
+
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'track_shipment' %}">Track Parcel</a>
+            <a href="{% url 'register' %}">Register</a>
+            <a href="{% url 'user_login' %}">Login</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>Fast. Reliable. Delivered.</h1>
+
+            <p>
+                Ship your packages easily and track them in real time.
+            </p>
+
+            <a href="{% url 'book_shipment' %}" class="btn btn-primary">
+                Book a Shipment
+            </a>
+
+            <a href="{% url 'track_shipment' %}" class="btn btn-secondary">
+                Track Your Parcel
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+
+        <h2>Our Services</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>📦 Easy Shipping</h3>
+                <p>
+                    Book your shipment online quickly and conveniently.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🔍 Parcel Tracking</h3>
+                <p>
+                    Track your package using a unique tracking number.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🚚 Reliable Delivery</h3>
+                <p>
+                    Get your packages delivered safely and on time.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 SwiftShip Online Shipping System</p>
+    </footer>
+
+</body>
+</html>

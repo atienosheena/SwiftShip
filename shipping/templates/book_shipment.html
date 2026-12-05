@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Shipment - SwiftShip</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+        }
+
+        .container {
+            width: 700px;
+            max-width: 90%;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #0b3d91;
+        }
+
+        .section-title {
+            color: #0b3d91;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        form p {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .calculator {
+            background: #edf4fb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .calculator h3 {
+            color: #0b3d91;
+            margin-top: 0;
+        }
+
+        .price {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1479d1;
+            margin-top: 12px;
+        }
+
+        .note {
+            color: #555;
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #0b3d91;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #082d6b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Book a Shipment 📦</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <h3 class="section-title">Sender Information</h3>
+
+        {{ form.sender_name.label_tag }}
+        {{ form.sender_name }}
+
+        {{ form.sender_phone.label_tag }}
+        {{ form.sender_phone }}
+
+        {{ form.pickup_address.label_tag }}
+        {{ form.pickup_address }}
+
+        <h3 class="section-title">Receiver Information</h3>
+
+        {{ form.receiver_name.label_tag }}
+        {{ form.receiver_name }}
+
+        {{ form.receiver_phone.label_tag }}
+        {{ form.receiver_phone }}
+
+        {{ form.delivery_address.label_tag }}
+        {{ form.delivery_address }}
+
+        <h3 class="section-title">Package Information</h3>
+
+        {{ form.package_description.label_tag }}
+        {{ form.package_description }}
+
+        {{ form.weight.label_tag }}
+        {{ form.weight }}
+
+        {{ form.delivery_type.label_tag }}
+        {{ form.delivery_type }}
+
+        <div class="calculator">
+            <h3>Shipping Cost Calculator</h3>
+
+            <p class="note">
+                Your estimated delivery cost will appear below.
+            </p>
+
+            <p>Estimated Shipping Cost:</p>
+
+            <div class="price" id="shippingCost">
+                KSh 0.00
+            </div>
+
+            <p class="note">
+                Standard: KSh 100 + KSh 50 per kg.<br>
+                Express: KSh 200 + KSh 100 per kg.
+            </p>
+        </div>
+
+        <button type="submit">
+            Book Shipment
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    const weightInput = document.getElementById('id_weight');
+    const deliveryType = document.getElementById('id_delivery_type');
+    const shippingCost = document.getElementById('shippingCost');
+
+    function calculateShippingCost() {
+
+        const weight = parseFloat(weightInput.value) || 0;
+        const delivery = deliveryType.value;
+
+        let cost = 0;
+
+        if (weight > 0) {
+
+            if (delivery === 'standard') {
+                cost = 100 + (weight * 50);
+            }
+
+            else if (delivery === 'express') {
+                cost = 200 + (weight * 100);
+            }
+        }
+
+        shippingCost.textContent =
+            'KSh ' + cost.toFixed(2);
+    }
+
+    weightInput.addEventListener('input', calculateShippingCost);
+    deliveryType.addEventListener('change', calculateShippingCost);
+
+    calculateShippingCost();
+</script>
+
+</body>
+</html>

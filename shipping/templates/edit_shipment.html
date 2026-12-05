@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftShip | Edit Shipment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            background: #123b70;
+            color: white;
+            padding: 20px 6%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #123b70;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #123b70;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #0b2b55;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #123b70;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .errors {
+            color: #c62828;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">SwiftShip Admin</h2>
+</header>
+
+<div class="container">
+
+    <a href="{% url 'all_shipments' %}" class="back">
+        ← Back to All Shipments
+    </a>
+
+    <h2>Edit Shipment</h2>
+
+    <p>Tracking Number: <strong>{{ shipment.tracking_number }}</strong></p>
+
+    {% if form.errors %}
+        <div class="errors">
+            Please correct the errors below.
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+</div>
+
+</body>
+</html>

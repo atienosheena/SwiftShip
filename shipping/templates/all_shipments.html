@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftShip | All Shipments</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        header {
+            background: #123b70;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: white;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #e63946;
+            padding: 10px 16px;
+            border-radius: 5px;
+        }
+
+        .container {
+            padding: 35px 6%;
+        }
+
+        h2 {
+            color: #123b70;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #123b70;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .search-btn {
+            background: #123b70;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .clear-btn {
+            background: #777;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        th {
+            background: #123b70;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f8fc;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 5px;
+            background: #e8eef7;
+            font-size: 12px;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            background: #16834a;
+            color: white;
+            text-decoration: none;
+            padding: 8px 13px;
+            border-radius: 5px;
+        }
+
+        .edit-btn:hover {
+            background: #116638;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .results {
+            margin-bottom: 15px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>SwiftShip Admin</h2>
+    <a href="{% url 'user_logout' %}">Logout</a>
+</header>
+
+<div class="container">
+
+    <a href="{% url 'dashboard' %}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <h2>All Shipments</h2>
+
+    <p>Search, filter and manage all shipments booked through SwiftShip.</p>
+
+    <!-- Search and Filter Form -->
+
+    <form method="GET" class="search-box">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search tracking number, sender or receiver..."
+            value="{{ search_query }}"
+        >
+
+        <select name="status">
+            <option value="">All Shipment Statuses</option>
+
+            {% for value, label in status_choices %}
+                <option value="{{ value }}"
+                    {% if selected_status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="search-btn">
+            Search / Filter
+        </button>
+
+        <a href="{% url 'all_shipments' %}" class="clear-btn">
+            Clear
+        </a>
+
+    </form>
+
+    <p class="results">
+        Showing {{ shipments|length }} shipment(s).
+    </p>
+
+    <!-- Shipments Table -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Tracking Number</th>
+                    <th>Sender</th>
+                    <th>Receiver</th>
+                    <th>Delivery Type</th>
+                    <th>Weight (kg)</th>
+                    <th>Shipping Cost</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for shipment in shipments %}
+
+                <tr>
+                    <td>{{ shipment.tracking_number }}</td>
+
+                    <td>{{ shipment.sender_name }}</td>
+
+                    <td>{{ shipment.receiver_name }}</td>
+
+                    <td>{{ shipment.get_delivery_type_display }}</td>
+
+                    <td>{{ shipment.weight }}</td>
+
+                    <td>KSh {{ shipment.shipping_cost }}</td>
+
+                    <td>
+                        <span class="status">
+                            {{ shipment.get_status_display }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a
+                            href="{% url 'edit_shipment' shipment.id %}"
+                            class="edit-btn"
+                        >
+                            Edit
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="empty">
+                        No shipments found. Try changing your search or filter.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
