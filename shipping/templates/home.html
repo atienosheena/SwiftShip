@@ -1,10 +1,11 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Online Shipping System</title>
+    <title>SwiftShip | Smart Shipping Solutions</title>
 
     <style>
         * {
@@ -13,64 +14,100 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f5f7fa;
-            color: #222;
+            background: #f5f8fc;
+            color: #263449;
+            line-height: 1.6;
         }
 
         nav {
-            background: #0b3d91;
+            background: #ffffff;
             padding: 18px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         .logo {
-            color: white;
-            font-size: 24px;
+            color: #0b3d91;
+            font-size: 27px;
             font-weight: bold;
         }
 
         nav a {
-            color: white;
+            color: #263449;
             text-decoration: none;
             margin-left: 25px;
+            font-weight: 600;
+            transition: 0.3s;
         }
 
         nav a:hover {
-            text-decoration: underline;
+            color: #1976d2;
         }
 
-        .hero {
-            min-height: 500px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 50px 20px;
-            background: linear-gradient(135deg, #0b3d91, #1976d2);
+        .nav-register {
+            background: #0b3d91;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .nav-register:hover {
+            background: #1976d2;
             color: white;
         }
 
+        .hero {
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 70px 10%;
+            background: linear-gradient(120deg, #082e70, #1976d2);
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
         .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
+            font-size: 52px;
+            line-height: 1.15;
+            margin-bottom: 22px;
         }
 
         .hero p {
-            font-size: 20px;
+            font-size: 18px;
             margin-bottom: 30px;
+            color: #e3edff;
+        }
+
+        .hero-illustration {
+            font-size: 150px;
+            text-align: center;
+            min-width: 220px;
         }
 
         .btn {
             display: inline-block;
-            padding: 14px 25px;
-            margin: 5px;
-            border-radius: 6px;
+            padding: 14px 24px;
+            margin: 5px 8px 5px 0;
+            border-radius: 7px;
             text-decoration: none;
             font-weight: bold;
+            transition: 0.3s;
         }
 
         .btn-primary {
@@ -83,19 +120,75 @@
             color: white;
         }
 
-        .btn-primary:hover,
-        .btn-secondary:hover {
-            opacity: 0.85;
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
         }
 
-        .features {
-            padding: 60px 8%;
+        .tracking {
+            width: 82%;
+            max-width: 850px;
+            margin: -45px auto 50px;
+            position: relative;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.10);
             text-align: center;
         }
 
-        .features h2 {
-            margin-bottom: 35px;
+        .tracking h2 {
+            color: #0b3d91;
+            margin-bottom: 8px;
+        }
+
+        .tracking p {
+            color: #667085;
+            margin-bottom: 20px;
+        }
+
+        .tracking form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tracking input {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .tracking button {
+            padding: 14px 25px;
+            background: #0b3d91;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .tracking button:hover {
+            background: #1976d2;
+        }
+
+        .features {
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .section-heading {
             font-size: 32px;
+            color: #0b3d91;
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            color: #667085;
+            margin-bottom: 35px;
         }
 
         .cards {
@@ -108,21 +201,135 @@
         .card {
             background: white;
             width: 280px;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            padding: 32px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+        }
+
+        .card-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
         }
 
         .card h3 {
             color: #0b3d91;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #667085;
+        }
+
+        .why-us {
+            background: #eaf2ff;
+            padding: 65px 10%;
+            text-align: center;
+        }
+
+        .why-us h2 {
+            color: #0b3d91;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .benefits {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        .benefit {
+            max-width: 250px;
+        }
+
+        .benefit h3 {
+            color: #0b3d91;
+            margin-bottom: 10px;
+        }
+
+        .benefit p {
+            color: #596579;
+        }
+
+        .cta {
+            padding: 65px 20px;
+            background: #0b3d91;
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 32px;
             margin-bottom: 15px;
         }
 
+        .cta p {
+            margin-bottom: 20px;
+        }
+
         footer {
-            background: #111;
+            background: #101d33;
             color: white;
             text-align: center;
-            padding: 25px;
+            padding: 30px 15px;
+        }
+
+        footer p {
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 18px 5%;
+            }
+
+            nav div:last-child {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 7%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-illustration {
+                font-size: 100px;
+            }
+
+            .tracking {
+                width: 90%;
+                padding: 22px;
+            }
+
+            .tracking form {
+                flex-direction: column;
+            }
+
+            .tracking button {
+                width: 100%;
+            }
         }
     </style>
 </head>
@@ -130,22 +337,28 @@
 <body>
 
     <nav>
-        <div class="logo">SwiftShip</div>
+        <div class="logo">📦 SwiftShip</div>
 
         <div>
             <a href="{% url 'home' %}">Home</a>
+            <a href="#services">Services</a>
             <a href="{% url 'track_shipment' %}">Track Parcel</a>
-            <a href="{% url 'register' %}">Register</a>
             <a href="{% url 'user_login' %}">Login</a>
+            <a href="{% url 'contact' %}">Contact Us</a>
+            <a href="{% url 'register' %}" class="nav-register">Register</a>
         </div>
     </nav>
 
     <section class="hero">
-        <div>
+
+        <div class="hero-content">
+
             <h1>Fast. Reliable. Delivered.</h1>
 
             <p>
-                Ship your packages easily and track them in real time.
+                Your packages deserve the best journey.
+                Book shipments, track deliveries and enjoy
+                convenient shipping solutions with SwiftShip.
             </p>
 
             <a href="{% url 'book_shipment' %}" class="btn btn-primary">
@@ -155,33 +368,70 @@
             <a href="{% url 'track_shipment' %}" class="btn btn-secondary">
                 Track Your Parcel
             </a>
+
         </div>
+
+        <div class="hero-illustration">
+            🚚
+        </div>
+
     </section>
 
-    <section class="features">
+    <section class="tracking">
 
-        <h2>Our Services</h2>
+        <h2>Track Your Shipment</h2>
+
+        <p>Enter your tracking number to check your parcel's progress.</p>
+
+        <form action="{% url 'track_shipment' %}" method="get">
+
+            <input
+                type="text"
+                name="tracking_number"
+                placeholder="Enter your tracking number"
+                required
+            >
+
+            <button type="submit">Track Now</button>
+
+        </form>
+
+    </section>
+
+    <section class="features" id="services">
+
+        <h2 class="section-heading">Our Services</h2>
+
+        <p class="section-description">
+            Simple and convenient shipping solutions for everyone.
+        </p>
 
         <div class="cards">
 
             <div class="card">
-                <h3>📦 Easy Shipping</h3>
+                <div class="card-icon">📦</div>
+                <h3>Easy Shipping</h3>
                 <p>
-                    Book your shipment online quickly and conveniently.
+                    Book your shipments online quickly and conveniently
+                    from wherever you are.
                 </p>
             </div>
 
             <div class="card">
-                <h3>🔍 Parcel Tracking</h3>
+                <div class="card-icon">🔍</div>
+                <h3>Parcel Tracking</h3>
                 <p>
-                    Track your package using a unique tracking number.
+                    Stay informed about your shipment using
+                    your unique tracking number.
                 </p>
             </div>
 
             <div class="card">
-                <h3>🚚 Reliable Delivery</h3>
+                <div class="card-icon">🚚</div>
+                <h3>Reliable Delivery</h3>
                 <p>
-                    Get your packages delivered safely and on time.
+                    Enjoy convenient delivery services designed
+                    to keep your packages moving.
                 </p>
             </div>
 
@@ -189,9 +439,65 @@
 
     </section>
 
+    <section class="why-us">
+
+        <h2>Why Choose SwiftShip?</h2>
+
+        <div class="benefits">
+
+            <div class="benefit">
+                <h3>⚡ Convenience</h3>
+                <p>
+                    Manage your shipments online without unnecessary
+                    paperwork.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <h3>🔒 Security</h3>
+                <p>
+                    Access your shipment information through
+                    your personal account.
+                </p>
+            </div>
+
+            <div class="benefit">
+                <h3>📱 Updates</h3>
+                <p>
+                    Receive shipment status updates through
+                    available notification channels.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cta">
+
+        <h2>Ready to Ship with SwiftShip?</h2>
+
+        <p>
+            Start managing your deliveries with a simple
+            and convenient shipping experience.
+        </p>
+
+        <a href="{% url 'register' %}" class="btn btn-primary">
+            Get Started Today
+        </a>
+
+    </section>
+
     <footer>
-        <p>&copy; 2026 SwiftShip Online Shipping System</p>
+
+        <h3>📦 SwiftShip</h3>
+
+        <p>Smart Shipping. Simple Tracking. Reliable Service.</p>
+
+        <p>&copy; 2026 SwiftShip Online Shipping System. All rights reserved.</p>
+
     </footer>
 
 </body>
 </html>
+```

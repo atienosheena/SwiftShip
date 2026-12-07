@@ -94,6 +94,7 @@ class Shipment(models.Model):
     def __str__(self):
         return self.tracking_number
 
+
 class Notification(models.Model):
 
     customer = models.ForeignKey(
@@ -109,10 +110,22 @@ class Notification(models.Model):
     )
 
     message = models.TextField()
-
     is_read = models.BooleanField(default=False)
-
     date_created = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.message
+
+
+class ContactMessage(models.Model):
+
+    full_name = models.CharField(max_length=100)
+    email = models.EmailField()
+    subject = models.CharField(max_length=200)
+    message = models.TextField()
+
+    date_sent = models.DateTimeField(auto_now_add=True)
+    is_resolved = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.subject

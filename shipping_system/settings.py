@@ -34,6 +34,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -120,5 +121,46 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
-DEFAULT_FROM_EMAIL = 'SwiftShip <noreply@swiftship.local>'
+EMAIL_BACKEND = 'shipping.email_backend.BrevoEmailBackend'
+
+DEFAULT_FROM_EMAIL = 'SwiftShip'
+
+BREVO_API_KEY = os.getenv('BREVO_API_KEY')
+BREVO_SENDER_EMAIL = os.getenv('BREVO_SENDER_EMAIL')
+AT_USERNAME = os.getenv('AT_USERNAME')
+AT_API_KEY = os.getenv('AT_API_KEY')
+JAZZMIN_SETTINGS = {
+    "site_title": "SwiftShip Admin",
+    "site_header": "SwiftShip",
+    "site_brand": "SwiftShip",
+    "welcome_sign": "Welcome to SwiftShip Management",
+    "copyright": "SwiftShip 2026",
+
+    "theme": "flatly",
+    "dark_mode_theme": "darkly",
+
+    "show_sidebar": True,
+    "navigation_expanded": True,
+    "hide_apps": [],
+    "hide_models": [],
+
+    "order_with_respect_to": [
+        "shipping",
+        "auth",
+    ],
+
+    "icons": {
+        "shipping": "fas fa-shipping-fast",
+        "shipping.customer": "fas fa-users",
+        "shipping.shipment": "fas fa-box",
+        "shipping.notification": "fas fa-bell",
+        "shipping.contactmessage": "fas fa-envelope",
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.group": "fas fa-users",
+    },
+
+    "default_icon_parents": "fas fa-folder",
+    "default_icon_children": "fas fa-circle",
+    "show_ui_builder": False,
+}

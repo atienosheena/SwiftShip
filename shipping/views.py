@@ -8,7 +8,7 @@ from django.core.mail import send_mail
 
 from .forms import CustomerForm, ShipmentForm, ShipmentEditForm, CustomerProfileForm
 from .models import Shipment, Customer, Notification
-
+from .sms import send_sms
 
 def home(request):
     return render(request, 'home.html')
@@ -287,6 +287,18 @@ def edit_shipment(request, shipment_id):
                     recipient_list=[shipment.customer.email],
                     fail_silently=False,
                 )
+                                # Send SMS notification
+                sms_message = (
+                    f"Hello {shipment.customer.full_name}, "
+                    f"{message} "
+                    f"Tracking No: {shipment.tracking_number}. "
+                    f"SwiftShip."
+                )
+
+                send_sms(
+                    shipment.customer.phone,
+                    sms_message
+                )
 
             return redirect('all_shipments')
     else:
@@ -311,3 +323,24 @@ def mark_notification_read(request, notification_id):
         notification.save()
 
     return redirect('customer_dashboard')
+def contact(request):
+    if request.method == 'POST':
+        from .models import ContactMessage
+
+        full_name = request.POST.get('full_name')
+        email = request.POST.get('email')
+        subject = request.POST.get('subject')
+        message = request.POST.get('message')
+
+        ContactMessage.objects.create(
+            full_name=full_name,
+            email=email,
+            subject=subject,
+            message=message
+        )
+
+        return render(request, 'contact.html', {
+            'success': 'Your message has been sent successfully!'
+        })
+
+    return render(request, 'contact.html')

@@ -4,6 +4,7 @@ from django.urls import path
 
 from shipping.views import (
     home,
+    contact,
     register,
     registration_success,
     user_login,
@@ -22,6 +23,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('', home, name='home'),
+    path('contact/', contact, name='contact'),
 
     path('register/', register, name='register'),
     path('registration-success/', registration_success, name='registration_success'),

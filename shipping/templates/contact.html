@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | SwiftShip</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8fc;
+            color: #263449;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #0b3d91;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #263449;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #082e70, #1976d2);
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 50px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 30px;
+        }
+
+        .contact-info,
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #0b3d91;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+        }
+
+        .info-item h3 {
+            color: #0b3d91;
+            margin-bottom: 7px;
+        }
+
+        .info-item p,
+        .info-item a {
+            color: #667085;
+            text-decoration: none;
+        }
+
+        .contact-form label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .contact-form textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .contact-form button {
+            margin-top: 20px;
+            padding: 14px 25px;
+            background: #0b3d91;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background: #1976d2;
+        }
+
+        footer {
+            background: #101d33;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">📦 SwiftShip</div>
+        <a href="{% url 'home' %}">← Back to Home</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Contact Us</h1>
+        <p>We're here to help with your shipping needs.</p>
+    </section>
+
+    <div class="container">
+
+        <section class="contact-info">
+
+            <h2>Get in Touch</h2>
+
+            <div class="info-item">
+                <h3>📧 Email Support</h3>
+                <a href="mailto:swiftship.support00@gmail.com">
+                    swiftship.support00@gmail.com
+                </a>
+            </div>
+
+            <div class="info-item">
+                <h3>📍 Location</h3>
+                <p>Kenya</p>
+            </div>
+
+            <div class="info-item">
+                <h3>📦 Shipping Assistance</h3>
+                <p>
+                    Need help booking a shipment or tracking
+                    your parcel? Contact our support team.
+                </p>
+            </div>
+
+        </section>
+
+        <section class="contact-form">
+
+            <h2>Send Us a Message</h2>
+{% if success %}
+    <p style="color: green; font-weight: bold;">
+        {{ success }}
+    </p>
+{% endif %}
+            <form method="POST">
+    {% csrf_token %}
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="full_name"
+       placeholder="Enter your full name" required>
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+       placeholder="Enter your email address" required>
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject"
+       placeholder="Enter message subject" required>
+                <label for="message">Your Message</label>
+<textarea id="message" name="message"
+          placeholder="Write your message here..."
+          required></textarea>
+                <button type="submit">
+    Send Message
+</button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <h3>📦 SwiftShip</h3>
+        <p>Smart Shipping. Simple Tracking. Reliable Service.</p>
+        <p>&copy; 2026 SwiftShip. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

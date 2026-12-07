@@ -1,6 +1,6 @@
 
 from django.contrib import admin
-from .models import Customer, Shipment, Notification
+from .models import Customer, Shipment, Notification, ContactMessage
 
 
 @admin.register(Customer)
@@ -31,6 +31,8 @@ class ShipmentAdmin(admin.ModelAdmin):
     )
 
     list_editable = ('status',)
+
+
 @admin.register(Notification)
 class NotificationAdmin(admin.ModelAdmin):
     list_display = (
@@ -47,3 +49,26 @@ class NotificationAdmin(admin.ModelAdmin):
         'shipment__tracking_number',
         'message'
     )
+
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = (
+        'full_name',
+        'email',
+        'subject',
+        'date_sent',
+        'is_resolved'
+    )
+
+    list_filter = ('is_resolved', 'date_sent')
+
+    search_fields = (
+        'full_name',
+        'email',
+        'subject',
+        'message'
+    )
+
+    list_editable = ('is_resolved',)
+    readonly_fields = ('date_sent',)
